@@ -22,6 +22,17 @@ async function render() {
   );
 }
 
+function visibleMainWordCount(html) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+  const text = main
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&(?:amp|nbsp|quot|#39);/g, " ");
+
+  return text.match(/\b[A-Za-z]+(?:[’'][A-Za-z]+)*\b/g)?.length ?? 0;
+}
+
 test("server-renders the finished csvtoqbo product page", async () => {
   const response = await render();
   assert.equal(response.status, 200);
@@ -35,6 +46,42 @@ test("server-renders the finished csvtoqbo product page", async () => {
   assert.match(
     html,
     /Convert <span class="hero-title__accent">CSV to QBO<\/span> —\s*Free, Private, In-Browser/,
+  );
+  assert.match(
+    html,
+    /Convert CSV to QBO without uploading financial data/,
+  );
+  assert.match(
+    html,
+    /CSV to QuickBooks without sending\s+transaction values/,
+  );
+  assert.match(html, /Why choose csvtoqbo over alternatives\?/);
+  assert.match(html, /Manual CSV preparation/);
+  assert.match(html, /Upload-based online tools/);
+  assert.match(html, /Desktop or paid tools/);
+
+  const faqQuestions = [
+    "What is a QBO file?",
+    "How do I convert CSV to QBO?",
+    "Can I convert CSV to QBO for free?",
+    "Can QuickBooks import a CSV file directly?",
+    "Which CSV columns are required?",
+    "Are separate debit and credit columns supported?",
+    "Which date formats are supported?",
+    "Does it work for bank and credit-card accounts?",
+    "Which currencies are supported?",
+    "Is my financial data uploaded or stored?",
+    "What if a column is detected incorrectly?",
+    "How do I import the downloaded QBO file into QuickBooks?",
+  ];
+  for (const question of faqQuestions) {
+    assert.ok(html.includes(question), `Missing rendered FAQ: ${question}`);
+  }
+
+  const wordCount = visibleMainWordCount(html);
+  assert.ok(
+    wordCount >= 1200,
+    `Expected at least 1200 visible main-content words, received ${wordCount}`,
   );
   assert.match(html, /Drop your CSV here/);
   assert.match(html, /Private by design/);

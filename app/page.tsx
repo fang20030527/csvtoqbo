@@ -1,3 +1,5 @@
+import { AlternativesComparison } from "./components/AlternativesComparison";
+import { ConversionGuide } from "./components/ConversionGuide";
 import { Converter } from "./components/Converter";
 import { Faq } from "./components/Faq";
 
@@ -88,6 +90,8 @@ export default function Home() {
             <strong>QBO file</strong>
           </div>
         </section>
+
+        <ConversionGuide />
 
         <section className="benefits" aria-labelledby="benefits-title">
           <div className="section-intro">
@@ -196,6 +200,8 @@ export default function Home() {
             </li>
           </ol>
         </section>
+
+        <AlternativesComparison />
 
         <Faq />
 
