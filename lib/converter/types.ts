@@ -54,3 +54,14 @@ export interface NormalizationResult {
   transactions: NormalizedTransaction[];
   issues: RowIssue[];
 }
+
+export type CurrencyCode = "USD" | "CAD" | "GBP" | "EUR";
+
+export interface AccountConfig {
+  kind: "bank" | "credit-card";
+  bankType: "CHECKING" | "SAVINGS";
+  currency: CurrencyCode;
+  accountId: string;
+  bankId: string;
+  intuBid: string;
+}
