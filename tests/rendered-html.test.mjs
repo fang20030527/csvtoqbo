@@ -30,9 +30,12 @@ test("server-renders the finished csvtoqbo product page", async () => {
   const html = await response.text();
   assert.match(
     html,
-    /<title>csvtoqbo — Convert CSV transactions to QBO<\/title>/i,
+    /<title>Convert CSV to QBO Free — No Upload, Browser-Based Converter<\/title>/i,
   );
-  assert.match(html, /Turn bank CSVs into/);
+  assert.match(
+    html,
+    /Convert <span class="hero-title__accent">CSV to QBO<\/span> —\s*Free, Private, In-Browser/,
+  );
   assert.match(html, /Drop your CSV here/);
   assert.match(html, /Private by design/);
   assert.match(html, /CSV in\. QBO out\. Nothing stored\./);

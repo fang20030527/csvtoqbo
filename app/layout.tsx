@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(`${protocol}://${host}`),
-    title: "csvtoqbo — Convert CSV transactions to QBO",
+    title: "Convert CSV to QBO Free — No Upload, Browser-Based Converter",
     description:
       "Convert bank and credit-card CSV files into QuickBooks-ready QBO files privately in your browser.",
     alternates: {

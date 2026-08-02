@@ -37,8 +37,8 @@ export default function Home() {
               <span>Made for QuickBooks</span>
             </p>
             <h1 id="hero-title">
-              Turn bank CSVs into{" "}
-              <span className="hero-title__accent">QuickBooks-ready</span> files.
+              Convert <span className="hero-title__accent">CSV to QBO</span> —
+              Free, Private, In-Browser
             </h1>
             <p className="hero-lede">
               Upload a bank or credit-card CSV, check the columns, and download
