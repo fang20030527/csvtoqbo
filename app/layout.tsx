@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Newsreader } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -12,15 +13,47 @@ const newsreader = Newsreader({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "csvtoqbo — Convert CSV transactions to QBO",
-  description:
-    "Convert bank and credit-card CSV files into QuickBooks-ready QBO files privately in your browser.",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers();
+  const host =
+    requestHeaders.get("x-forwarded-host") ??
+    requestHeaders.get("host") ??
+    "localhost:3000";
+  const protocol =
+    requestHeaders.get("x-forwarded-proto") ??
+    (host.startsWith("localhost") ? "http" : "https");
+
+  return {
+    metadataBase: new URL(`${protocol}://${host}`),
+    title: "csvtoqbo — Convert CSV transactions to QBO",
+    description:
+      "Convert bank and credit-card CSV files into QuickBooks-ready QBO files privately in your browser.",
+    icons: {
+      icon: "/favicon.svg",
+      shortcut: "/favicon.svg",
+    },
+    openGraph: {
+      title: "csvtoqbo — CSV in. QBO out. Nothing stored.",
+      description:
+        "Convert bank and credit-card CSVs privately in your browser.",
+      images: [
+        {
+          url: "/og.png",
+          width: 1200,
+          height: 630,
+          alt: "csvtoqbo private CSV to QBO converter",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "csvtoqbo — CSV in. QBO out. Nothing stored.",
+      description:
+        "Convert bank and credit-card CSVs privately in your browser.",
+      images: ["/og.png"],
+    },
+  };
+}
 
 export default function RootLayout({
   children,
