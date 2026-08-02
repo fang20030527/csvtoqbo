@@ -28,6 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "csvtoqbo — Convert CSV transactions to QBO",
     description:
       "Convert bank and credit-card CSV files into QuickBooks-ready QBO files privately in your browser.",
+    alternates: {
+      canonical: "/",
+    },
     icons: {
       icon: "/favicon.svg",
       shortcut: "/favicon.svg",
