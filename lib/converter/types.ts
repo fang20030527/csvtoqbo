@@ -27,3 +27,30 @@ export interface DetectionResult {
   mapping: ColumnMapping;
   needsConfirmation: Array<"date" | "description" | "amount">;
 }
+
+export interface NormalizedTransaction {
+  rowNumber: number;
+  date: string;
+  description: string;
+  amount: string;
+  fitId: string;
+}
+
+export interface RowIssue {
+  rowNumber: number;
+  code:
+    | "missing-date"
+    | "invalid-date"
+    | "missing-amount"
+    | "invalid-amount"
+    | "conflicting-split"
+    | "empty-row"
+    | "duplicate-row";
+  severity: "error" | "warning";
+  message: string;
+}
+
+export interface NormalizationResult {
+  transactions: NormalizedTransaction[];
+  issues: RowIssue[];
+}
