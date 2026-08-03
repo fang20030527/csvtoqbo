@@ -33,12 +33,6 @@ body {
   overflow-x: hidden;
   background:
     radial-gradient(circle at 12% 0%, rgb(255 255 255 / 70%), transparent 26rem),
-    linear-gradient(
-      90deg,
-      transparent 49.8%,
-      rgb(22 53 42 / 3%) 50%,
-      transparent 50.2%
-    ),
     var(--paper);
   color: var(--ink);
   font-family: var(--font-instrument-sans), sans-serif;
